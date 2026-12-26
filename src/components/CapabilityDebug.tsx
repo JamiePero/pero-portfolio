@@ -29,7 +29,6 @@ export function CapabilityDebug() {
     <div className="fixed inset-x-3 bottom-3 z-[200] max-h-[70svh] overflow-auto rounded-xl border border-line bg-bg/95 p-4 font-mono text-[11px] leading-relaxed text-ink shadow-2xl backdrop-blur">
       <p className="mb-2 font-bold text-accent">capability report</p>
 
-      <Row label="hero ribbon" value={report.heroGlass ? "ON" : "fallback"} good={report.heroGlass} />
       <Row
         label="model viewer"
         value={report.modelViewer ? "ON" : "fallback"}
@@ -51,7 +50,6 @@ export function CapabilityDebug() {
       {Object.entries(report.raw).map(([key, value]) => (
         <Row key={key} label={key} value={String(value)} />
       ))}
-      <Row label="compactDevice" value={String(report.compactDevice)} />
     </div>
   );
 }

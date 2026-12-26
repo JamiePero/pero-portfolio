@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -11,7 +11,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 10,
   className,
   as = "div",
 }: {
@@ -34,76 +34,23 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
+      viewport={{ once: true, margin: "40px" }}
+      transition={{ duration: 0.3, delay: Math.min(delay, 0.12), ease: EASE }}
     >
       {children}
     </Component>
   );
 }
 
-const wordContainer: Variants = {
-  hidden: {},
-  visible: (stagger: number) => ({
-    transition: { staggerChildren: stagger },
-  }),
-};
-
-const wordChild: Variants = {
-  hidden: { opacity: 0, y: "0.6em" },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
-
-/**
- * Splits text into words and reveals them in sequence. Used for section
- * headings and lead paragraphs — the brief's "words fade/slide up in sequence,
- * not all at once".
- *
- * The full string stays available to screen readers via aria-label while the
- * animated spans are hidden from the a11y tree.
- */
+// Render text immediately, with native line wrapping and selection.
 export function RevealWords({
   text,
   className,
-  stagger = 0.05,
-  delay = 0,
   as: Tag = "p",
 }: {
   text: string;
   className?: string;
-  stagger?: number;
-  delay?: number;
   as?: "h1" | "h2" | "h3" | "p";
 }) {
-  const reduced = useReducedMotion();
-
-  if (reduced) {
-    return <Tag className={className}>{text}</Tag>;
-  }
-
-  const words = text.split(" ");
-
-  return (
-    <Tag className={className} aria-label={text}>
-      <motion.span
-        aria-hidden
-        className="inline"
-        variants={wordContainer}
-        custom={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ delayChildren: delay }}
-      >
-        {words.map((word, index) => (
-          <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
-            <motion.span variants={wordChild} className="inline-block">
-              {word}
-              {index < words.length - 1 ? " " : ""}
-            </motion.span>
-          </span>
-        ))}
-      </motion.span>
-    </Tag>
-  );
+  return <Tag className={className}>{text}</Tag>;
 }

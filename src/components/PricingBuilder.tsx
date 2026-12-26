@@ -79,13 +79,12 @@ export function PricingBuilder() {
   const canAdvance = step === 0 ? Boolean(typeId) : true;
 
   return (
-    <section id="pricing" className="relative scroll-mt-24 overflow-hidden py-24 md:py-32">
-      <div aria-hidden className="grid-backdrop pointer-events-none absolute inset-0 -z-10" />
+    <section id="pricing" className="relative scroll-mt-24 overflow-hidden py-16 md:py-20">
 
       <div className="section-shell">
         <SectionHeading
-          title="Want a website? Let's build one."
-          lead="Answer three questions and you'll get an indicative range in about twenty seconds. It's a starting point for a conversation, not a final invoice."
+          title="Website pricing"
+          lead="Choose a site type, extras and a timeline to get a price range."
         />
 
         <Reveal delay={0.14}>

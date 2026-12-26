@@ -1,6 +1,8 @@
 export type ProjectImage = {
   /** Leave undefined to render the marked placeholder frame instead. */
   src?: string;
+  width?: number;
+  height?: number;
   /** Retina variant. Produced alongside `src` by `npm run optimize:images`. */
   src2x?: string;
   alt: string;
@@ -92,16 +94,19 @@ export const projects: Project[] = [
     images: [
       {
         src: "/work/flashx/mobile-app.webp",
+        width: 1448, height: 1086,
         alt: "FlashX mobile app interface showing plan status and quick actions",
         caption: "The customer app, showing plan status, live usage and quick actions",
       },
       {
         src: "/work/flashx/admin-overview.webp",
+        width: 1600, height: 899,
         alt: "FlashX admin dashboard showing revenue and user analytics",
         caption: "The admin workspace, with revenue, users and active plans on one screen",
       },
       {
         src: "/work/flashx/admin-analytics.webp",
+        width: 1600, height: 899,
         alt: "FlashX admin analytics showing revenue trend, plan performance and sales channel breakdown",
         caption: "Behind the scenes: 14-day revenue trend, plan performance and channel mix",
       },
@@ -135,6 +140,7 @@ export const projects: Project[] = [
     images: [
       {
         src: "/work/gheasy/mobile-app.webp",
+        width: 760, height: 507,
         src2x: "/work/gheasy/mobile-app@2x.webp",
         alt: "The gheasy mobile app shown on two phones: the easy splash screen, and the home screen with the buy data call to action, network support, agent signup and the games tab",
         caption: "The app: instant delivery, mobile money, and every network",
@@ -142,6 +148,7 @@ export const projects: Project[] = [
       },
       {
         src: "/work/gheasy/agent-dashboard.webp",
+        width: 760, height: 427,
         src2x: "/work/gheasy/agent-dashboard@2x.webp",
         alt: "The gheasy agent dashboard showing earnings balance and order count, a personal store link, price markup controls, a referral code with points, a WhatsApp support number field and a cashout request",
         caption: "The agent side: your own storefront, your own prices, your own cashout",
@@ -149,6 +156,7 @@ export const projects: Project[] = [
       },
       {
         src: "/work/gheasy/easy-games.webp",
+        width: 760, height: 507,
         src2x: "/work/gheasy/easy-games@2x.webp",
         alt: "The Easy Games suite on two phones: easy Wheel, a spin-to-win wheel with data prizes from 100MB to 1GB, and Jumpy Bear, a platform jumper scored against a personal best",
         caption: "Easy Games: spin the wheel, win data, come back tomorrow",
@@ -272,6 +280,7 @@ export const projects: Project[] = [
     images: [
       {
         src: "/work/jexi/color-variants.webp",
+        width: 760, height: 507,
         src2x: "/work/jexi/color-variants@2x.webp",
         alt: "Jexi smart bin shown in three colour variants, black, grey and white",
         caption: "Three colourways, modelled in Fusion 360",
@@ -279,6 +288,7 @@ export const projects: Project[] = [
       },
       {
         src: "/work/jexi/in-context.webp",
+        width: 760, height: 428,
         src2x: "/work/jexi/in-context@2x.webp",
         alt: "Jexi smart bin styled in a home setting",
         caption: "In context, where it actually has to sit",
@@ -286,6 +296,7 @@ export const projects: Project[] = [
       },
       {
         src: "/work/jexi/exploded-parts.webp",
+        width: 760, height: 250,
         src2x: "/work/jexi/exploded-parts@2x.webp",
         alt: "Exploded view of the Jexi smart bin showing lid, sensor mechanism and body components",
         caption: "Exploded: lid, sensor mechanism and body",
@@ -293,6 +304,7 @@ export const projects: Project[] = [
       },
       {
         src: "/work/jexi/technical-drawing.webp",
+        width: 760, height: 428,
         src2x: "/work/jexi/technical-drawing@2x.webp",
         alt: "Third angle projection of the Jexi smart bin with dimensions, showing front, side and plan views alongside an isometric render",
         caption: "Third angle projection, dimensioned for manufacture",
@@ -300,6 +312,7 @@ export const projects: Project[] = [
       },
       {
         src: "/work/jexi/electronics.webp",
+        width: 760, height: 428,
         src2x: "/work/jexi/electronics@2x.webp",
         alt: "System diagram of the Jexi electronics, showing the ESP32 wired to ultrasonic sensors, a servo, a GPS module and a SIM900 GSM module, with data flowing to the cloud and an SMS alert to a phone",
         caption: "How the electronics hang together, from sensor to SMS",
@@ -307,6 +320,7 @@ export const projects: Project[] = [
       },
       {
         src: "/work/jexi/collector-app.webp",
+        width: 760, height: 507,
         src2x: "/work/jexi/collector-app@2x.webp",
         alt: "Concept design for a Jexi collector app, showing assigned bins, network average fill, the next priority pickup, and a collection history listing a fee against each pickup",
         caption:

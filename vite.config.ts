@@ -36,12 +36,6 @@ function youtubeApiDevServer(): Plugin {
   }
 }
 
-// https://vite.dev/config/
-//
-// No manual chunking needed: three.js and framer-motion's heavier paths are
-// reached through the dynamic import in Hero.tsx, which the bundler already
-// splits into its own chunk. Keeping the config bare avoids fighting Rolldown's
-// default chunking, which is better at this than a hand-written list.
 export default defineConfig({
   plugins: [react(), tailwindcss(), youtubeApiDevServer()],
   resolve: {

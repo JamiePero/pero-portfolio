@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from "framer-motion";
 import type { Theme } from "../hooks/useTheme";
 
 export function ThemeToggle({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
@@ -13,18 +12,7 @@ export function ThemeToggle({ theme, onToggle }: { theme: Theme; onToggle: () =>
       data-cursor="hover"
       className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-line text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          initial={{ y: 14, opacity: 0, rotate: -35 }}
-          animate={{ y: 0, opacity: 1, rotate: 0 }}
-          exit={{ y: -14, opacity: 0, rotate: 35 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="grid place-items-center"
-        >
-          {theme === "dark" ? <MoonIcon /> : <SunIcon />}
-        </motion.span>
-      </AnimatePresence>
+      {theme === "dark" ? <MoonIcon /> : <SunIcon />}
     </button>
   );
 }

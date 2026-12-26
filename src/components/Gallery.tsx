@@ -23,11 +23,11 @@ export function Gallery() {
   const pendingCount = galleryPieces.filter((piece) => !piece.src).length;
 
   return (
-    <section id="gallery" className="relative scroll-mt-24 py-24 md:py-32">
+    <section id="gallery" className="relative scroll-mt-24 py-16 md:py-20">
       <div className="section-shell">
         <SectionHeading
-          title="Renders, marks and packaging."
-          lead="The visual half of the work. 3D product modelling, identity systems, and packaging taken all the way through to production artwork."
+          title="Design portfolio"
+          lead="Product renders, visual identities and packaging I’ve designed."
         />
 
         {/* 4C_Curls_22 gets a framed intro — it's a full brand build, not a one-off. */}
@@ -37,13 +37,10 @@ export function Gallery() {
             <RevealWords
               as="h3"
               text={curlsCaseStudy.title}
-              delay={0.05}
               className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
             />
             <RevealWords
               text={curlsCaseStudy.blurb}
-              stagger={0.012}
-              delay={0.1}
               className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted"
             />
             <ul className="mt-6 flex flex-wrap gap-2">

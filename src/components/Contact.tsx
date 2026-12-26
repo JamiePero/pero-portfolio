@@ -69,11 +69,11 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative scroll-mt-24 py-24 md:py-32">
+    <section id="contact" className="relative scroll-mt-24 py-16 md:py-20">
       <div className="section-shell">
         <SectionHeading
-          title="Got something you want built?"
-          lead="I take freelance and client work across any of it: 3D, branding, hardware, web. Tell me what you're trying to make and I'll tell you straight whether I'm the right person for it."
+          title="Get in touch"
+          lead="Tell me what you want to build and when you need it. I’ll get back to you about scope and availability."
         />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-20">

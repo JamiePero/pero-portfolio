@@ -6,11 +6,11 @@ import { SmartBinSection } from "./SmartBinSection";
 
 export function Projects() {
   return (
-    <section id="work" className="relative scroll-mt-24 py-24 md:py-32">
+    <section id="work" className="relative scroll-mt-24 py-16 md:py-20">
       <div className="section-shell">
         <SectionHeading
-          title="Things I built and actually shipped."
-          lead="Three platforms, three different problems. Each one went from an idea to something people actually use, hardware and payments and design systems and all."
+          title="Selected work"
+          lead="Explore my work on internet access, mobile data and waste collection in Ghana."
         />
 
         <div className="mt-16 md:mt-20">

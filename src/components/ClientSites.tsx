@@ -21,8 +21,6 @@ export function ClientSites() {
       />
       <RevealWords
         text="Freelance work, mostly for small businesses that needed a site that brings in enquiries rather than one that just exists. This is the web development side of what I do."
-        stagger={0.012}
-        delay={0.12}
         className="mt-5 max-w-[58ch] text-base leading-relaxed text-muted sm:text-lg"
       />
 

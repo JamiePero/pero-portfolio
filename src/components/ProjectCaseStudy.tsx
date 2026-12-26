@@ -62,14 +62,11 @@ export function ProjectCaseStudy({
           <RevealWords
             as="h3"
             text={project.name}
-            delay={0.05}
             className="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl"
           />
 
           <RevealWords
             text={project.tagline}
-            stagger={0.015}
-            delay={0.12}
             className="mt-3 max-w-[42ch] text-lg text-ink/80"
           />
 
@@ -350,8 +347,6 @@ function ExtendedSections({ project, expanded }: { project: Project; expanded: b
           {outlook ? (
             <RevealWords
               text={outlook}
-              stagger={0.012}
-              delay={0.1}
               className="mt-9 max-w-[58ch] text-base leading-[1.75] text-ink/80 sm:text-lg"
             />
           ) : null}
@@ -485,6 +480,8 @@ function CaseStudyImage({
   return (
     <img
       src={image.src}
+      width={image.width}
+      height={image.height}
       srcSet={image.src2x ? `${image.src} 1x, ${image.src2x} 2x` : undefined}
       alt={image.alt}
       loading="lazy"
@@ -503,8 +500,6 @@ function Block({ label, body }: { label: string; body: string }) {
       </Reveal>
       <RevealWords
         text={body}
-        stagger={0.006}
-        delay={0.05}
         className="mt-3 max-w-[54ch] text-sm leading-[1.75] text-muted sm:text-base"
       />
     </div>

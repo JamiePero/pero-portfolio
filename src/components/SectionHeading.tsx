@@ -40,8 +40,6 @@ export function SectionHeading({
       {lead ? (
         <RevealWords
           text={lead}
-          stagger={0.012}
-          delay={0.12}
           className="mt-6 max-w-[58ch] text-base leading-relaxed text-muted sm:text-lg"
         />
       ) : null}

@@ -22,7 +22,7 @@ export function About() {
   return (
     <section id="about" className="relative scroll-mt-24 py-24 md:py-36">
       <div className="section-shell">
-        <SectionHeading title="I build across the whole stack. Literally." />
+        <SectionHeading title="About me" />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
           <div className="space-y-6">
@@ -30,8 +30,6 @@ export function About() {
               <RevealWords
                 key={index}
                 text={paragraph}
-                stagger={0.008}
-                delay={index * 0.05}
                 className="max-w-[62ch] text-base leading-[1.75] text-muted sm:text-lg"
               />
             ))}

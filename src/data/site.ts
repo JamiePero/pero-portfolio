@@ -21,14 +21,6 @@ export const site = {
     "Pero is a builder based in Ghana. He works across 3D modelling, brand identity, Arduino and ESP32 systems, and web development with technical SEO.",
 } as const;
 
-/** Roles cycled through by the hero subhead. */
-export const heroRoles = [
-  "Web Developer",
-  "3D Modeler",
-  "Hardware Tinkerer",
-  "Brand Designer",
-  "Founder",
-] as const;
 
 /**
  * Nav items that live on their own route rather than being a scroll target on

@@ -8,11 +8,11 @@ import { SectionHeading } from "./SectionHeading";
 export function Services() {
   const navigate = useNavigate();
   return (
-    <section id="services" className="relative scroll-mt-24 py-24 md:py-32">
+    <section id="services" className="relative scroll-mt-24 py-16 md:py-20">
       <div className="section-shell">
         <SectionHeading
-          title="What you can hire me for."
-          lead="Four things I do properly. Most projects end up needing two or three of them at once, which is usually the point of hiring one person instead of three."
+          title="Services"
+          lead="I can help with one part of your project or take it through to launch."
         />
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2">
