@@ -3,7 +3,8 @@ export type ClientSite = {
   name: string;
   /** One line on what the site is for. */
   description: string;
-  url: string;
+  /** Omit for projects that only have a preview. */
+  url?: string;
   /** Shown under the name, e.g. the sector or the kind of build. */
   kind: string;
   /** Preview image. Undefined renders the marked pending frame. */
@@ -12,15 +13,27 @@ export type ClientSite = {
   alt: string;
 };
 
-/**
- * Freelance site builds, shown as a light grid under the flagship case studies.
- *
- * Previews are each site's own OG image, downloaded and self-hosted rather than
- * hotlinked. Two of the four are Google Cloud signed URLs that expired back in
- * March, so those render the pending frame until real screenshots exist. See
- * the note in WorkPage about that.
- */
+/** Client builds with locally hosted previews. */
 export const clientSites: ClientSite[] = [
+  {
+    id: "hair-n-bits",
+    name: "Hair 'N' Bits",
+    kind: "E-commerce",
+    description: "An online store where shoppers can browse wigs, clothing and accessories by collection.",
+    url: "https://hairnbits.com",
+    src: "/work/clients/hair-n-bits.webp",
+    src2x: "/work/clients/hair-n-bits@2x.webp",
+    alt: "Hair 'N' Bits storefront featuring a long black wig against a red backdrop",
+  },
+  {
+    id: "luxe-beauty-salon",
+    name: "Luxe Beauty Salon",
+    kind: "Salon",
+    description: "A salon website where clients can explore hairstyles, compare services and book an appointment.",
+    src: "/work/clients/luxe-beauty-salon.webp",
+    src2x: "/work/clients/luxe-beauty-salon@2x.webp",
+    alt: "Luxe Beauty Salon homepage with a pink booking panel and a model with caramel waves",
+  },
   {
     id: "california-sheds",
     name: "California Sheds",

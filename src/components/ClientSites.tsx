@@ -47,7 +47,7 @@ function ClientCard({ site, index }: { site: ClientSite; index: number }) {
       {/* The whole card is the link, so there's no separate call to action to
           hunt for. Matches the border-on-hover treatment used by Tools. */}
       <a
-        href={site.url}
+        href={site.url ?? site.src2x ?? site.src}
         target="_blank"
         rel="noreferrer noopener"
         data-cursor="hover"
@@ -69,7 +69,7 @@ function ClientCard({ site, index }: { site: ClientSite; index: number }) {
         </div>
 
         <div className="flex flex-1 flex-col p-6 md:p-7">
-          <div className="flex items-baseline justify-between gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h4 className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-accent">
               {site.name}
             </h4>
@@ -81,7 +81,7 @@ function ClientCard({ site, index }: { site: ClientSite; index: number }) {
           <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{site.description}</p>
 
           <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-            Visit site
+            {site.url ? "Visit site" : "View preview"}
             <ArrowIcon />
           </span>
         </div>
