@@ -39,7 +39,7 @@ export function ProjectCaseStudy({
     <article
       ref={ref}
       id={project.id}
-      className="scroll-mt-24 border-t border-line py-20 md:py-28"
+      className="scroll-mt-24 border-t border-line py-10 md:py-14"
     >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16">
         {/* ---------- Narrative column (pinned on desktop) ---------- */}
@@ -60,7 +60,7 @@ export function ProjectCaseStudy({
           </Reveal>
 
           <RevealWords
-            as="h3"
+            as="h2"
             text={project.name}
             className="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl"
           />
@@ -157,7 +157,7 @@ export function ProjectCaseStudy({
               data-cursor="hover"
               className="link-underline mt-7 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
             >
-              {expanded ? "Show less" : "Expand for details"}
+              {expanded ? "Show less" : "More images and details"}
               <Chevron flipped={expanded} />
             </button>
           </Reveal>
@@ -182,7 +182,7 @@ export function ProjectCaseStudy({
             </Reveal>
           ) : null}
 
-          {project.images.map((image, index) => (
+          {(expanded ? project.images : project.images.slice(0, 1)).map((image, index) => (
             <ParallaxFrame key={image.caption} index={index}>
               <CaseStudyImage
                 image={image}

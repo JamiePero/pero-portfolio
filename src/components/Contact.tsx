@@ -1,5 +1,6 @@
+import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { site } from "../data/site";
 import { MagneticButton } from "./MagneticButton";
 import { Reveal } from "./Reveal";
@@ -19,21 +20,8 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
-  const messageRef = useRef<HTMLTextAreaElement>(null);
-  const [message, setMessage] = useState("");
-
-  // The pricing builder hands its configured brief over here.
-  useEffect(() => {
-    const onQuote = (event: Event) => {
-      const detail = (event as CustomEvent<string>).detail;
-      setMessage(detail);
-      // Wait for the smooth scroll to land before pulling focus.
-      window.setTimeout(() => messageRef.current?.focus({ preventScroll: true }), 900);
-    };
-
-    window.addEventListener("pero:quote", onQuote);
-    return () => window.removeEventListener("pero:quote", onQuote);
-  }, []);
+  const { state } = useLocation();
+  const [message, setMessage] = useState<string>(typeof state?.quote === "string" ? state.quote : "");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -76,9 +64,9 @@ export function Contact() {
           lead="Tell me what you want to build and when you need it. I’ll get back to you about scope and availability."
         />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="inquiry space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Name" name="name" type="text" autoComplete="name" required />
                 <Field label="Email" name="email" type="email" autoComplete="email" required />
@@ -89,8 +77,7 @@ export function Contact() {
                   Message
                 </span>
                 <textarea
-                  ref={messageRef}
-                  name="message"
+                      name="message"
                   required
                   rows={7}
                   value={message}
@@ -102,7 +89,7 @@ export function Contact() {
 
               <div className="flex flex-wrap items-center gap-4">
                 <MagneticButton type="submit" disabled={status === "sending"}>
-                  {status === "sending" ? "Sending…" : "Send message"}
+                  {status === "sending" ? "Sending…" : FORM_ENDPOINT ? "Send message" : "Open email draft"}
                 </MagneticButton>
 
                 {status === "sent" ? (
@@ -129,16 +116,16 @@ export function Contact() {
               </div>
 
               {!FORM_ENDPOINT ? (
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted opacity-50">
+                <p className="text-sm text-muted">
                   {/* TODO: Pero to set FORM_ENDPOINT above (Formspree or similar). */}
-                  Form service pending setup
+                  Review the draft in your email app, then send it to me.
                 </p>
               ) : null}
             </form>
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="space-y-8">
+            <div className="contact-info navy-panel space-y-8">
               <div>
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                   Direct

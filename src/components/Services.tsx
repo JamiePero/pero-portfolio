@@ -15,7 +15,7 @@ export function Services() {
           lead="I can help with one part of your project or take it through to launch."
         />
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2">
+        <ul className="service-list mt-10 grid gap-5 lg:grid-cols-2">
           {services.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} />
           ))}
@@ -40,10 +40,6 @@ export function Services() {
   );
 }
 
-/**
- * Card whose detail copy is revealed on hover/focus. The detail is also
- * tap-toggleable so touch users — who never get a hover state — can read it.
- */
 function ServiceCard({ service, index }: { service: Service; index: number }) {
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
@@ -58,14 +54,16 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
         aria-expanded={open}
         data-cursor="hover"
         className="group relative h-full w-full overflow-hidden rounded-2xl border border-line bg-elevated p-7 text-left transition-colors duration-300 hover:border-accent md:p-9"
       >
+        <img className="service-photo" alt="" loading="lazy" src={{
+          "3d": "/work/jexi/color-variants@2x.webp",
+          brand: "/gallery/curls-30.webp",
+          embedded: "/work/jexi/electronics@2x.webp",
+          web: "/work/flashx/admin-overview.webp",
+        }[service.id]} />
         {/* Accent wash that sweeps up from the bottom on hover */}
         <span
           aria-hidden
@@ -76,7 +74,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           <span className="font-mono text-xs text-accent">{service.index}</span>
           <span
             aria-hidden
-            className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line text-muted transition-all duration-300 group-hover:rotate-45 group-hover:border-accent group-hover:text-accent"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line text-muted transition-all duration-300 group-aria-expanded:rotate-45 group-hover:border-accent group-hover:text-accent"
           >
             <svg
               viewBox="0 0 24 24"
@@ -91,12 +89,13 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           </span>
         </span>
 
-        <h3 className="relative mt-5 font-display text-2xl font-semibold tracking-tight">
+        <h2 className="relative mt-5 font-display text-2xl font-semibold tracking-tight">
           {service.title}
-        </h3>
+        </h2>
         <p className="relative mt-2.5 text-sm leading-relaxed text-muted">{service.summary}</p>
 
         <motion.span
+          aria-hidden={!open}
           initial={false}
           animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}

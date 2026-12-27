@@ -7,12 +7,11 @@ const STORAGE_KEY = "pero-theme";
 
 /** Mirrors the pre-paint script in index.html so the two can't drift. */
 function readStoredTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === "light" || stored === "dark") return stored;
-  // No stored choice: dark is the brand default, but respect an explicit
-  // system preference for light.
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
 }
 
 export function useTheme() {
@@ -38,7 +37,7 @@ export function useTheme() {
   }, [theme]);
 
   useLayoutEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, theme);
+    try { window.localStorage.setItem(STORAGE_KEY, theme); } catch { /* Storage is optional. */ }
     // Escape hatch for any non-React consumer that needs to react to the theme.
     window.dispatchEvent(new CustomEvent<Theme>("pero:themechange", { detail: theme }));
   }, [theme]);

@@ -26,16 +26,18 @@ export function Gallery() {
     <section id="gallery" className="relative scroll-mt-24 py-16 md:py-20">
       <div className="section-shell">
         <SectionHeading
-          title="Design portfolio"
+          title="Design"
           lead="Product renders, visual identities and packaging I’ve designed."
         />
 
         {/* 4C_Curls_22 gets a framed intro — it's a full brand build, not a one-off. */}
         <Reveal delay={0.1}>
-          <div className="mt-14 rounded-2xl border border-line bg-elevated p-7 md:p-10">
+          <div className="design-story navy-panel">
+            <img src="/gallery/curls-31.webp" alt="Three 4C Curls bottles on blue steps" />
+            <div className="p-7 md:p-10">
             <span className="eyebrow">{curlsCaseStudy.kicker}</span>
             <RevealWords
-              as="h3"
+              as="h2"
               text={curlsCaseStudy.title}
               className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
             />
@@ -53,6 +55,7 @@ export function Gallery() {
                 </li>
               ))}
             </ul>
+            </div>
           </div>
         </Reveal>
 

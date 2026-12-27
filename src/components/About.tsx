@@ -22,9 +22,9 @@ export function About() {
   return (
     <section id="about" className="relative scroll-mt-24 py-24 md:py-36">
       <div className="section-shell">
-        <SectionHeading title="About me" />
+        <SectionHeading title="About" lead="I’m Pero. My friends call me Jamie. I work across software, hardware and product design in Ghana." />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="space-y-6">
             {BIO.map((paragraph, index) => (
               <RevealWords
@@ -36,13 +36,13 @@ export function About() {
           </div>
 
           <Reveal delay={0.15}>
-            <dl className="grid grid-cols-3 gap-4 rounded-2xl border border-line bg-elevated p-6 lg:grid-cols-1 lg:gap-6 lg:p-8">
+            <dl className="grid grid-cols-3 gap-4 rounded-2xl border border-line bg-elevated p-6 lg:grid-cols-1 lg:gap-8 lg:p-8">
               {STATS.map((stat) => (
                 // col-reverse puts the value above its label visually while
                 // keeping the required dt-before-dd source order.
                 <div key={stat.label} className="flex flex-col-reverse gap-1">
                   <dt className="text-xs leading-snug text-muted lg:text-sm">{stat.label}</dt>
-                  <dd className="font-display text-2xl font-semibold text-ink lg:text-4xl">
+                  <dd className="font-display text-xl font-semibold text-ink lg:text-4xl">
                     {stat.value}
                   </dd>
                 </div>

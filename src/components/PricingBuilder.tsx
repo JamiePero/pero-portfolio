@@ -72,8 +72,7 @@ export function PricingBuilder() {
       "Hey Pero, I used the builder on your site and got the above. Can we talk about it?",
     ].join("\n");
 
-    window.dispatchEvent(new CustomEvent<string>("pero:quote", { detail: summary }));
-    navigate("/contact");
+    navigate("/contact", { state: { quote: summary } });
   }
 
   const canAdvance = step === 0 ? Boolean(typeId) : true;
@@ -88,7 +87,7 @@ export function PricingBuilder() {
         />
 
         <Reveal delay={0.14}>
-          <div className="mt-10 rounded-3xl border border-line bg-elevated p-6 sm:p-9 md:p-12">
+          <div className="quote-sheet mt-10 border border-line bg-elevated p-6 sm:p-9 md:p-12">
             {!started ? (
               <StartPanel onStart={() => setStarted(true)} />
             ) : (
@@ -189,7 +188,7 @@ export function PricingBuilder() {
                       className={canAdvance ? "" : "pointer-events-none opacity-40"}
                     >
                       {step === 2
-                        ? "See the number"
+                        ? "See estimate"
                         : step === 1 && extraIds.length === 0
                           ? "Skip extras"
                           : "Continue"}
@@ -217,11 +216,10 @@ function StartPanel({ onStart }: { onStart: () => void }) {
     >
       <div>
         <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-          Three questions. One number.
+          Get a project estimate
         </h3>
         <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-muted sm:text-base">
-          Tell me what you're building and I'll show you roughly what it costs, before either of
-          us spends time on a call.
+          You’ll see a price range in US dollars before I ask for any contact details.
         </p>
       </div>
       <MagneticButton onClick={onStart} className="shrink-0">

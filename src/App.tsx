@@ -7,7 +7,6 @@ import { HomePage } from "./pages/HomePage";
 import { useTheme } from "./hooks/useTheme";
 import { usePageMeta } from "./lib/usePageMeta";
 
-import { SectionPage } from "./pages/SectionPage";
 
 const AboutPage = lazy(() => import("./components/About").then(m => ({ default: m.About })));
 const WorkPage = lazy(() => import("./components/Projects").then(m => ({ default: m.Projects })));
@@ -47,12 +46,12 @@ function Shell() {
           <ScrollToTopOnRouteChange />
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<SectionPage><AboutPage /></SectionPage>} />
-          <Route path="/work" element={<SectionPage><WorkPage /></SectionPage>} />
-          <Route path="/design" element={<SectionPage><DesignPage /></SectionPage>} />
-          <Route path="/services" element={<SectionPage><ServicesPage /></SectionPage>} />
-          <Route path="/pricing" element={<SectionPage><PricingPage /></SectionPage>} />
-          <Route path="/contact" element={<SectionPage><ContactPage /></SectionPage>} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/design" element={<DesignPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/youtube" element={<YouTubePage />} />
           <Route path="/tools" element={<ToolsPage />} />
           <Route path="/tools/dca-bot" element={<DcaBotPage />} />

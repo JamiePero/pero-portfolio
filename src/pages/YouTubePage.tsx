@@ -68,11 +68,11 @@ export function YouTubePage() {
   const reduced = useReducedMotion();
 
   return (
-    <section className="relative scroll-mt-24 pb-24 pt-32 md:pb-32 md:pt-40">
+    <section id="videos" className="relative scroll-mt-24 pb-24 pt-32 md:pb-32 md:pt-40">
       <div className="section-shell">
         <SectionHeading
-          title="Things I've filmed."
-          lead="Builds, breakdowns and whatever I happened to be making at the time. New uploads land here on their own."
+          title="YouTube"
+          lead="Watch my latest builds or browse the videos people come back to most."
         />
 
         <Reveal delay={0.1}>

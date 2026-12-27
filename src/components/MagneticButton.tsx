@@ -10,14 +10,6 @@ const MotionLink = motion(Link);
 type Variant = "solid" | "outline" | "ghost";
 
 const variantClasses: Record<Variant, string> = {
-  // The gradient CTA. `.gradient-button` supplies the background, the masked
-  // gradient border and the hover animation; the pill geometry stays here, and
-  // ::before picks it up via border-radius: inherit.
-  //
-  // Note there's deliberately no `transition-colors` on this variant. Tailwind
-  // utilities sit in a later cascade layer than the components layer, so a
-  // transition utility here would replace .gradient-button's own transition of
-  // the --pos/--color/--stop properties and freeze the animation.
   solid: "gradient-button text-white",
   outline:
     "border border-line-strong text-ink transition-colors duration-300 hover:border-accent hover:text-accent",

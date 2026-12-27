@@ -55,7 +55,7 @@ export function DcaBotPage() {
   const streak = useStreak();
 
   return (
-    <section className="relative pb-24 pt-32 md:pb-32 md:pt-40">
+    <section id="bot" className="relative pb-24 pt-32 md:pb-32 md:pt-40">
       <div className="section-shell">
         <Reveal>
           <Link
@@ -68,7 +68,7 @@ export function DcaBotPage() {
         </Reveal>
 
         <div className="mt-6">
-          <SectionHeading title={dcaBot.tagline} lead={dcaBot.summary} />
+          <SectionHeading title={dcaBot.name} lead={dcaBot.tagline + " " + dcaBot.summary} />
         </div>
 
         {/* The streak is the argument, so it goes first and biggest. */}
@@ -100,7 +100,7 @@ function StreakPanel({ state }: { state: Streak }) {
 
   return (
     <Reveal delay={0.05}>
-      <div className="mt-12 overflow-hidden rounded-2xl border border-line bg-elevated">
+      <div className="streak navy-panel mt-10 overflow-hidden border border-line bg-elevated">
         <div className="grid gap-px bg-line sm:grid-cols-3">
           <div className="bg-elevated p-7 sm:p-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
@@ -245,7 +245,7 @@ function Waitlist() {
 
   return (
     <Reveal delay={0.1}>
-      <div className="mt-20 rounded-2xl border border-line bg-elevated p-7 md:p-10">
+      <div className="waitlist mt-12 border border-line bg-elevated p-7 md:p-10">
         <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
           Want it for your own wallet?
         </h3>

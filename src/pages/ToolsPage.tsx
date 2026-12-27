@@ -6,14 +6,14 @@ import { tools, type Tool } from "../data/tools";
 export function ToolsPage() {
 
   return (
-    <section className="relative scroll-mt-24 pb-24 pt-32 md:pb-32 md:pt-40">
+    <section id="tools" className="relative scroll-mt-24 pb-24 pt-32 md:pb-32 md:pt-40">
       <div className="section-shell">
         <SectionHeading
-          title="Things you can actually use."
-          lead="Small utilities I built for myself and then cleaned up enough to share. These are meant to be opened and used, not just read about."
+          title="Tools"
+          lead="Software I built for my own projects. See how each tool works and follow its progress."
         />
 
-        <ul className="mt-14 grid gap-5 lg:grid-cols-2">
+        <ul className="mt-10 grid gap-5">
           {tools.map((tool, index) => (
             <ToolCard key={tool.id} tool={tool} index={index} />
           ))}
@@ -34,11 +34,11 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
       transition={{ duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="h-full"
     >
-      <article className="flex h-full flex-col rounded-2xl border border-line bg-elevated p-7 transition-colors duration-300 hover:border-accent md:p-9">
+      <article className="tool-feature navy-panel flex h-full flex-col rounded-2xl border border-line bg-elevated p-7 transition-colors duration-300 hover:border-accent md:p-9">
         <div className="flex items-start justify-between gap-4">
-          <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
             {tool.name}
-          </h3>
+          </h2>
           <span className="shrink-0 rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
             {tool.status}
           </span>
