@@ -1,3 +1,4 @@
+import { flashxUrl } from "./flashx.ts";
 export type ProjectImage = {
   /** Leave undefined to render the marked placeholder frame instead. */
   src?: string;
@@ -90,7 +91,7 @@ export const projects: Project[] = [
       { value: "USSD + MoMo", label: "Works without a smartphone or card" },
       { value: "Minutes", label: "From router plugged in to first sale" },
     ],
-    liveUrl: "https://app.getflashx.com",
+    liveUrl: flashxUrl,
     images: [
       {
         src: "/work/flashx/mobile-app.webp",

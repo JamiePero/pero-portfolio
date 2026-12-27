@@ -1,3 +1,4 @@
+import { flashxUrl } from "../data/flashx";
 import { projects } from "../data/projects";
 import { ClientSites, ClientSitesNote } from "./ClientSites";
 import { ProjectCaseStudy } from "./ProjectCaseStudy";
@@ -19,11 +20,16 @@ export function Projects() {
           lead="Explore my work on internet access, mobile data and waste collection in Ghana."
         />
 
-        <nav aria-label="Jump to a case study" className="study-links">
+        <nav aria-label="Project links" className="study-links">
           {projects.map(project => (
-            <a key={project.id} href={"#" + project.id}>
+            <a
+              key={project.id}
+              href={project.id === "flashx" ? flashxUrl : "#" + project.id}
+              target={project.id === "flashx" ? "_blank" : undefined}
+              rel={project.id === "flashx" ? "noopener noreferrer" : undefined}
+            >
               <img alt="" src={covers[project.id]} />
-              <span>{project.name} ↓</span>
+              <span>{project.name} {project.id === "flashx" ? "↗" : "↓"}</span>
             </a>
           ))}
           <a href="#clients">

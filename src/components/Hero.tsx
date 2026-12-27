@@ -1,8 +1,9 @@
+import { flashxUrl } from "../data/flashx";
 import { Link } from "react-router-dom";
 
 const highlights = [
   { name: "Jexi", description: "Smart waste bin", image: "work/jexi/in-context", to: "/work#jexi" },
-  { name: "FlashX", description: "Wi-Fi hotspot platform", image: "work/flashx/mobile-app", to: "/work#flashx" },
+  { name: "FlashX", description: "Wi-Fi hotspot platform", image: "work/flashx/mobile-app", to: flashxUrl },
   { name: "4C Curls 22", description: "Brand & packaging", image: "gallery/curls-29", to: "/design" },
 ];
 
@@ -28,7 +29,7 @@ export function Hero() {
       </section>
       <section aria-label="Featured work" className="highlights">
         {highlights.map(item => (
-          <Link key={item.name} to={item.to}>
+          <Link key={item.name} to={item.to} target={item.to === flashxUrl ? "_blank" : undefined} rel={item.to === flashxUrl ? "noopener noreferrer" : undefined}>
             <img alt="" src={"/" + item.image + ".webp"} />
             <div>
               <h2>{item.name}</h2>
